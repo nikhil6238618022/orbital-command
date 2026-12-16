@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nikhil Krishnan U — Aerospace &amp; Flight Software</title>
+  <meta
+    name="description"
+    content="Portfolio of Nikhil Krishnan U — interactive astrodynamics, orbital mechanics, and propulsion engineering tools."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP LAUNCH EXHAUST PROGRESS STREAK -->
+  <div class="launch-bar" id="launchBar" aria-hidden="true"></div>
+
+  <!-- FIXED FULLSCREEN 3D WEBGL SCENE -->
+  <canvas id="webglScene" aria-hidden="true"></canvas>
+
+  <!-- MINIMALIST VIEWPORT CORNER BRACKETS -->
+  <div class="hud-frame" aria-hidden="true">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <a href="#overview" class="brand" id="brandName">NIKHIL KRISHNAN U</a>
+    <div class="top-right">
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span id="statusText">AVAILABLE</span>
+      </div>
+      <a href="#appoint" class="top-cta">Connect</a>
+    </div>
+  </header>
+
+  <!-- FLOATING BOTTOM PILL NAV -->
+  <nav class="floating-pill-nav" aria-label="Section Navigation">
+    <a href="#overview" class="pill-link active" data-section="overview">OVERVIEW</a>
+    <a href="#journey" class="pill-link" data-section="journey">PHYSICS</a>
+    <a href="#works" class="pill-link" data-section="works">MISSIONS</a>
+    <a href="#lab" class="pill-link" data-section="lab">FLIGHT LAB</a>
+    <a href="#appoint" class="pill-link" data-section="appoint">CONTACT</a>
+  </nav>
+
+  <main>
+    <!-- 1. HERO: IRIDESCENT FLUID + 3D MOON -->
+    <section class="section hero" id="overview">
+      <div class="container hero-content">
+        <p class="hero-kicker hero-enter">AEROSPACE SYSTEMS &amp; ASTRODYNAMICS</p>
+        <h1 class="hero-title hero-enter" id="heroTitle">ENGINEERING FOR SPACEFLIGHT</h1>
+        <p class="hero-sub hero-enter" id="heroSubtitle">
+          Portfolio of Nikhil Krishnan U. Explore ISRO and NASA reference missions, run live orbital and propulsion calculations in the Flight Lab, or connect directly.
+        </p>
+        <div class="hero-actions hero-enter">
+          <a href="#lab" class="hero-btn primary">Open Flight Lab</a>
+          <a href="#appoint" class="hero-btn">Contact</a>
+        </div>
+        <div class="hero-scroll-hint hero-enter">
+          <span>Scroll to launch</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SCROLL-SCRUBBED JOURNEY: MASSIVE 3D EARTH + REALISTIC SATELLITE -->
+    <section class="section journey" id="journey">
+      <div class="container">
+        <div class="journey-header">
+          <div class="journey-titles scroll-parallax" data-speed="-0.08">
+            <h2 class="mega-title" id="journeyTop">THE PHYSICS</h2>
+            <h2 class="mega-title" id="journeyBottom">BEHIND THE JOURNEY</h2>
+          </div>
+          <div class="journey-quote scroll-reveal">
+            <p class="quote-strong" id="journeyLead">Every orbit is governed by math.</p>
+            <p class="quote-muted" id="journeySublead">From Sriharikota to Pasadena, precision turns equations into flight.</p>
+          </div>
+        </div>
+
+        <div class="journey-divider"></div>
+
+        <div class="journey-showcase">
+          <div class="glass-frame scroll-reveal">
+            <img
+              src="assets/earth-orbit-3d.jpg"
+              alt="Autonomous deep-space spacecraft orbiting Earth"
+              class="showcase-img"
+              loading="eager"
+            />
+          </div>
+
+          <div class="journey-copy glass-panel scroll-reveal">
+            <h3 class="copy-title" id="cardTitle">REAL-TIME ASTRODYNAMICS</h3>
+            <p class="copy-lead" id="cardSub">Orbital, propulsion, re-entry &amp; link solvers.</p>
+            <p class="copy-body" id="cardBody">
+              Live engineering calculators built on exact Earth gravitational parameters, Sutton-Graves aerothermal correlations, and real ISRO / NASA propulsion and link-budget constants.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REFERENCE MISSIONS (FACTUAL ISRO & NASA) -->
+    <section class="section works" id="works">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="section-eyebrow">REFERENCE ARCHITECTURES</span>
+          <h2 class="section-heading">ISRO &amp; NASA Mission Engineering</h2>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. REAL INTERACTIVE FLIGHT LAB & FACILITY ALIGNMENT -->
+    <section class="section lab" id="lab">
+      <div class="container">
+        <div class="section-head scroll-reveal">
+          <span class="section-eyebrow">INTERACTIVE ENGINEERING TOOLS</span>
+          <h2 class="section-heading">Mission Engineering Calculators</h2>
+        </div>
+
+        <div class="lab-grid">
+          <!-- CALCULATOR 1: ORBITAL MECHANICS (VIS-VIVA) -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Orbital Mechanics (Vis-Viva)</h3>
+            <p class="lab-desc">Compute exact orbital velocity, eccentricity, period, and Hohmann transfer Δv around Earth (μ = 398,600.44 km³/s²).</p>
+
+            <div class="preset-row" id="orbitPresets"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="hpInput">Perigee Altitude (km)</label>
+                <input id="hpInput" type="number" min="120" max="500000" value="420" />
+              </div>
+              <div class="form-group">
+                <label for="haInput">Apogee Altitude (km)</label>
+                <input id="haInput" type="number" min="120" max="500000" value="420" />
+              </div>
+            </div>
+
+            <div class="calc-results" id="orbitResults"></div>
+          </div>
+
+          <!-- CALCULATOR 2: TSIOLKOVSKY ROCKET EQUATION -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Tsiolkovsky Rocket Equation</h3>
+            <p class="lab-desc">Compute stage Δv = Isp · g₀ · ln(m₀ / mf) using real ISRO and NASA engine specific impulse values.</p>
+
+            <div class="form-group">
+              <label for="engineSelect">Engine Preset (Isp)</label>
+              <select id="engineSelect"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dryMassInput">Dry + Payload Mass (kg)</label>
+                <input id="dryMassInput" type="number" min="100" step="100" value="4500" />
+              </div>
+              <div class="form-group">
+                <label for="propMassInput">Propellant Mass (kg)</label>
+                <input id="propMassInput" type="number" min="100" step="500" value="28000" />
+              </div>
+            </div>
+
+            <div class="calc-results" id="rocketResults"></div>
+          </div>
+
+          <!-- CALCULATOR 3: LAUNCH AZIMUTH & ROTATION ASSIST (ISRO SDSC / NASA KSC) -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Launch Azimuth &amp; Rotation Assist</h3>
+            <p class="lab-desc">Compute inertial launch azimuth sin(β) = cos(i) / cos(φ) and free Earth-rotation Δv gain from ISRO &amp; NASA pads.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="launchSiteSelect">Launch Site (Latitude φ)</label>
+                <select id="launchSiteSelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="inclinationInput">Target Inclination i (°)</label>
+                <input id="inclinationInput" type="number" min="0" max="180" step="0.1" value="51.6" />
+              </div>
+            </div>
+
+            <div class="calc-results" id="azimuthResults"></div>
+          </div>
+
+          <!-- CALCULATOR 4: DEEP-SPACE SIGNAL LATENCY & RF LINK LOSS (IDSN / DSN) -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Deep-Space Link &amp; Signal Delay</h3>
+            <p class="lab-desc">Calculate one-way/round-trip light time and Free-Space Path Loss (FSPL) for ISRO IDSN &amp; NASA DSN links.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="dsTargetSelect">Mission Regime</label>
+                <select id="dsTargetSelect"></select>
+              </div>
+              <div class="form-group">
+                <label for="rfBandSelect">Carrier Frequency</label>
+                <select id="rfBandSelect"></select>
+              </div>
+            </div>
+
+            <div class="calc-results" id="linkResults"></div>
+          </div>
+
+          <!-- CALCULATOR 5: ATMOSPHERIC RE-ENTRY & HEATING (GAGANYAAN / ORION) -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Atmospheric Re-Entry &amp; Heating</h3>
+            <p class="lab-desc">Compute ballistic coefficient β = m/(Cd·A) and Sutton-Graves peak stagnation heat flux for Gaganyaan &amp; Orion capsules.</p>
+
+            <div class="form-group">
+              <label for="reentryPresetSelect">Mission Profile</label>
+              <select id="reentryPresetSelect"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reentryVelInput">Entry Velocity (km/s)</label>
+                <input id="reentryVelInput" type="number" min="3" max="15" step="0.1" value="7.8" />
+              </div>
+              <div class="form-group">
+                <label for="reentryDiamInput">Heatshield Diameter (m)</label>
+                <input id="reentryDiamInput" type="number" min="1" max="12" step="0.1" value="3.5" />
+              </div>
+            </div>
+
+            <div class="calc-results" id="reentryResults"></div>
+          </div>
+
+          <!-- CALCULATOR 6: SOLAR ARRAY & ECLIPSE BATTERY SIZING -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Solar Power &amp; Eclipse Sizing</h3>
+            <p class="lab-desc">Compute maximum Earth eclipse duration, required solar array area (1361 W/m²), and battery capacity for satellites.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="solarAltInput">Orbit Altitude (km)</label>
+                <input id="solarAltInput" type="number" min="200" max="40000" step="50" value="550" />
+              </div>
+              <div class="form-group">
+                <label for="solarLoadInput">Spacecraft Load (W)</label>
+                <input id="solarLoadInput" type="number" min="50" max="50000" step="50" value="1200" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="solarEffInput">Solar Cell Efficiency (%)</label>
+              <input id="solarEffInput" type="number" min="10" max="45" step="1" value="30" />
+            </div>
+
+            <div class="calc-results" id="solarResults"></div>
+          </div>
+
+          <!-- CALCULATOR 7: SPACE RADIATION & SHIELDING -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">Space Radiation &amp; Shielding</h3>
+            <p class="lab-desc">Estimate mission ionizing dose vs. NASA 600 mSv career limit and avionics hardness grade by Aluminum shielding.</p>
+
+            <div class="form-group">
+              <label for="radEnvSelect">Orbit / Radiation Environment</label>
+              <select id="radEnvSelect"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="radDaysInput">Mission Duration (Days)</label>
+                <input id="radDaysInput" type="number" min="1" max="1000" step="1" value="180" />
+              </div>
+              <div class="form-group">
+                <label for="radShieldInput">Al Shielding (mm)</label>
+                <input id="radShieldInput" type="number" min="1" max="40" step="0.5" value="5" />
+              </div>
+            </div>
+
+            <div class="calc-results" id="radResults"></div>
+          </div>
+
+          <!-- CALCULATOR 8: CCSDS GROUND PASS DOWNLINK PLANNER -->
+          <div class="lab-block scroll-reveal">
+            <h3 class="lab-title">CCSDS Downlink &amp; Pass Volume</h3>
+            <p class="lab-desc">Calculate net science data volume per ISTRAC / DSN ground-station pass after forward error correction overhead.</p>
+
+            <div class="form-group">
+              <label for="ccsdsCodeSelect">CCSDS Coding / FEC Rate</label>
+              <select id="ccsdsCodeSelect"></select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ccsdsRateInput">Raw Downlink (Mbps)</label>
+                <input id="ccsdsRateInput" type="number" min="0.1" max="1000" step="0.5" value="105" />
+              </div>
+              <div class="form-group">
+                <label for="ccsdsPassMinInput">Pass Duration (min)</label>
+                <input id="ccsdsPassMinInput" type="number" min="1" max="720" step="1" value="12" />
+              </div>
+            </div>
+
+            <div class="calc-results" id="ccsdsResults"></div>
+          </div>
+        </div>
+
+        <div class="facilities-wrap scroll-reveal">
+          <h3 class="sub-heading">ISRO &amp; NASA Facility Directory</h3>
+          <div class="facilities-grid" id="facilitiesGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DIRECT CONTACT -->
+    <section class="section appoint" id="appoint">
+      <div class="container appoint-grid">
+        <div class="appoint-info scroll-reveal">
+          <span class="section-eyebrow">DIRECT CONTACT</span>
+          <h2 class="section-heading">Connect with Nikhil Krishnan U.</h2>
+          <p class="appoint-copy">
+            Open to aerospace systems, GNC, and flight-software opportunities across ISRO and NASA facilities.
+          </p>
+          <div class="direct-links">
+            <a href="mailto:mr.nikhilkrishnan@gmail.com" class="link-pill" id="contactEmail">mr.nikhilkrishnan@gmail.com</a>
+            <button type="button" class="link-pill btn-link" id="copyEmailBtn">Copy Email</button>
+          </div>
+        </div>
+
+        <form class="appoint-form glass-card scroll-reveal" id="appointForm">
+          <div class="form-group">
+            <label for="leadName">Your Name</label>
+            <input id="leadName" type="text" placeholder="Recruiter / Team Lead Name" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="facilitySelect">Facility</label>
+              <select id="facilitySelect">
+                <option value="ISRO — VSSC (Thiruvananthapuram)">ISRO — VSSC (Thiruvananthapuram)</option>
+                <option value="ISRO — URSC (Bengaluru)">ISRO — URSC (Bengaluru)</option>
+                <option value="ISRO — SDSC (Sriharikota)">ISRO — SDSC (Sriharikota)</option>
+                <option value="ISRO — SAC (Ahmedabad)">ISRO — SAC (Ahmedabad)</option>
+                <option value="NASA — JPL (Pasadena)">NASA — JPL (Pasadena)</option>
+                <option value="NASA — Johnson Space Center">NASA — Johnson Space Center</option>
+                <option value="NASA — Kennedy Space Center">NASA — Kennedy Space Center</option>
+                <option value="NASA — Ames Research Center">NASA — Ames Research Center</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="roleTitle">Role / Team</label>
+              <input id="roleTitle" type="text" placeholder="GNC / Flight Software" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="briefMsg">Message</label>
+            <textarea id="briefMsg" rows="3" placeholder="Share role details or interview availability..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Email Inquiry</button>
+          <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- INTERACTIVE MISSION DETAIL MODAL -->
+  <div class="modal-backdrop" id="missionModal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close mission brief">&times;</button>
+      <img id="modalImg" src="" alt="" class="modal-img" />
+      <div class="modal-body">
+        <div class="work-meta">
+          <span id="modalTag"></span>
+          <span id="modalYear"></span>
+        </div>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="work-metric" id="modalMetric"></p>
+        <p class="modal-summary" id="modalSummary"></p>
+        <ul class="modal-details" id="modalDetails"></ul>
+        <div class="work-tags" id="modalStack"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footerBrand">NIKHIL KRISHNAN U</span>
+      <span>mr.nikhilkrishnan@gmail.com</span>
+    </div>
+  </footer>
+
+  <!-- Three.js for real-time 3D Moon, Earth, Satellite & Nebula -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="scene3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
