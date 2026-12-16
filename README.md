@@ -2,6 +2,9 @@
 
 Aerospace Systems, Astrodynamics & Flight Software Engineering Portfolio by **Nikhil Krishnan U**.
 
+- **Live Website:** https://nikhil6238618022.github.io/orbital-command/
+- **Repository:** https://github.com/nikhil6238618022/orbital-command
+
 ## Features
 - **Real-Time 3D WebGL Scene (`scene3d.js`)**: Procedurally lit NASA LRO Moon, Blue Marble Earth with Rayleigh atmospheric glow, color-temperature starfield, scroll-triggered launch burst, and orbiting deep-space satellite.
 - **Mission Engineering Calculators (`#lab`)**:
